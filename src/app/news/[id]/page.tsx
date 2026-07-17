@@ -10,22 +10,68 @@ export default async function NewsArticle({ params }: { params: Promise<{ id: st
 
     return (
         <main className="min-h-screen pt-32 pb-20 px-6">
-            <article className="max-w-3xl mx-auto">
-                <Link href="/news" className="text-accent hover:underline mb-8 inline-block">&larr; Back to News</Link>
-                <div className="text-sm font-mono text-muted mb-4">{article.date}</div>
-                <h1 className="text-4xl md:text-5xl font-medium mb-8">{article.title}</h1>
-                <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-12">
-                    <Image src={article.image} alt={article.title} fill className="object-cover" referrerPolicy="no-referrer"/>
-                </div>
-                <div className="prose prose-invert max-w-none">
-                    <p className="text-xl text-muted mb-6">{article.description}</p>
-                    <div className="text-gray-300 leading-relaxed prose prose-invert max-w-none">
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                            {article.news}
-                        </ReactMarkdown>
+            <div className="max-w-4xl mx-auto">
+                
+                {/* Enhanced Back Navigation */}
+                <Link 
+                    href="/news" 
+                    className="group inline-flex items-center text-muted hover:text-accent transition-colors mb-8"
+                >
+                    <svg className="w-4 h-4 mr-2 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Back to News
+                </Link>
+
+                {/* Article Card Wrapper */}
+                <article className="bg-surface border border-border rounded-[2rem] overflow-hidden shadow-2xl">
+                    
+                    {/* Hero Image with Bottom Gradient Blend */}
+                    <div className="relative w-full aspect-[21/9] md:aspect-[2.5/1]">
+                        <Image 
+                            src={article.image} 
+                            alt={article.title} 
+                            fill 
+                            className="object-cover" 
+                            referrerPolicy="no-referrer"
+                            priority
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent" />
                     </div>
-                </div>
-            </article>
+
+                    {/* Article Content Container */}
+                    <div className="px-6 py-8 md:px-12 md:py-12 -mt-16 relative z-10">
+                        
+                        {/* Date Pill */}
+                        <div className="mb-6">
+                            <span className="px-3 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-mono">
+                                {article.date}
+                            </span>
+                        </div>
+
+                        <h1 className="text-3xl md:text-5xl font-semibold tracking-tight text-white mb-6 leading-tight">
+                            {article.title}
+                        </h1>
+                        
+                        {/* Description as a sub-header */}
+                        <p className="text-xl text-muted mb-10 leading-relaxed font-light border-b border-border pb-10">
+                            {article.description}
+                        </p>
+
+                        {/* 
+                            Markdown Content 
+                            Using prose-lg for better readability on individual articles, 
+                            and styling the links/images inside the markdown.
+                        */}
+                        <div className="prose prose-invert prose-lg max-w-none prose-headings:font-medium prose-a:text-accent hover:prose-a:text-accent/80 prose-img:rounded-2xl">
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                {article.news}
+                            </ReactMarkdown>
+                        </div>
+                        
+                    </div>
+                </article>
+            </div>
         </main>
     );
 }
