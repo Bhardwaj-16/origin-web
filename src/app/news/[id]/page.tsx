@@ -1,9 +1,56 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw'; // <-- Import rehype-raw
 import { newsItems } from "@/lib/data";
+
+const BASE_URL = "https://origin-corp.vercel.app";
+
+export async function generateStaticParams() {
+  return newsItems.map((item) => ({ id: item.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const article = newsItems.find((item) => item.id === id) || newsItems[0];
+
+  return {
+    title: article.title,
+    description: article.description,
+    alternates: {
+      canonical: `/news/${id}`,
+    },
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.description,
+      url: `${BASE_URL}/news/${id}`,
+      images: [
+        {
+          url: article.image.startsWith("/")
+            ? `${BASE_URL}${article.image}`
+            : article.image,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
+      publishedTime: article.date,
+      siteName: "ORIGIN AI",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.description,
+    },
+  };
+}
 
 export default async function NewsArticle({ params }: { params: Promise<{ id: string}> }) {
     const { id } = await params;

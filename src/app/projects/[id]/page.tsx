@@ -1,5 +1,41 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { projects } from '@/lib/data';
+
+const BASE_URL = 'https://origin-corp.vercel.app';
+
+export async function generateStaticParams() {
+  return projects.map((p) => ({ id: p.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const project = projects.find((p) => p.id === id) || projects[0];
+
+  return {
+    title: project.name,
+    description: project.description,
+    alternates: {
+      canonical: `/projects/${id}`,
+    },
+    openGraph: {
+      type: 'website',
+      title: `${project.name} | ORIGIN AI`,
+      description: project.description,
+      url: `${BASE_URL}/projects/${id}`,
+      siteName: 'ORIGIN AI',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.name} | ORIGIN AI`,
+      description: project.description,
+    },
+  };
+}
 
 export default async function ProjectDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
