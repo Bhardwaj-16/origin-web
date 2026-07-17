@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw'; // <-- Import rehype-raw
 import { newsItems } from "@/lib/data";
 
 export default async function NewsArticle({ params }: { params: Promise<{ id: string}> }) {
@@ -12,7 +13,7 @@ export default async function NewsArticle({ params }: { params: Promise<{ id: st
         <main className="min-h-screen pt-32 pb-20 px-6">
             <div className="max-w-4xl mx-auto">
                 
-                {/* Enhanced Back Navigation */}
+                {/* Back Link */}
                 <Link 
                     href="/news" 
                     className="group inline-flex items-center text-muted hover:text-accent transition-colors mb-8"
@@ -23,7 +24,7 @@ export default async function NewsArticle({ params }: { params: Promise<{ id: st
                     Back to News
                 </Link>
 
-                {/* Article Card Wrapper */}
+                {/* Main Card Wrapper */}
                 <article className="bg-surface border border-border rounded-[2rem] overflow-hidden shadow-2xl">
                     
                     {/* Hero Image with Bottom Gradient Blend */}
@@ -39,7 +40,7 @@ export default async function NewsArticle({ params }: { params: Promise<{ id: st
                         <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent" />
                     </div>
 
-                    {/* Article Content Container */}
+                    {/* Content Container */}
                     <div className="px-6 py-8 md:px-12 md:py-12 -mt-16 relative z-10">
                         
                         {/* Date Pill */}
@@ -53,18 +54,28 @@ export default async function NewsArticle({ params }: { params: Promise<{ id: st
                             {article.title}
                         </h1>
                         
-                        {/* Description as a sub-header */}
                         <p className="text-xl text-muted mb-10 leading-relaxed font-light border-b border-border pb-10">
                             {article.description}
                         </p>
 
                         {/* 
-                            Markdown Content 
-                            Using prose-lg for better readability on individual articles, 
-                            and styling the links/images inside the markdown.
+                            Markdown rendering layer. 
+                            We added:
+                            - rehypeRaw plugin to render centered divs/badges
+                            - prose-pre:bg-codeBlock/custom styling to handle the ASCII art safely
+                            - Overflow rules on prose-pre to prevent layout breaking
                         */}
-                        <div className="prose prose-invert prose-lg max-w-none prose-headings:font-medium prose-a:text-accent hover:prose-a:text-accent/80 prose-img:rounded-2xl">
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        <div className="prose prose-invert prose-lg max-w-none 
+                            prose-headings:font-medium 
+                            prose-a:text-accent hover:prose-a:text-accent/80 
+                            prose-img:rounded-2xl 
+                            prose-pre:bg-zinc-900/50 prose-pre:border prose-pre:border-border prose-pre:overflow-x-auto
+                            prose-table:border-collapse prose-th:border-b prose-th:border-border prose-td:border-b prose-td:border-border/50">
+                            
+                            <ReactMarkdown 
+                                remarkPlugins={[remarkGfm]} 
+                                rehypePlugins={[rehypeRaw]}
+                            >
                                 {article.news}
                             </ReactMarkdown>
                         </div>
