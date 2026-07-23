@@ -33,11 +33,11 @@ export function About() {
             </p>
           </div>
           
-          <div className="mt-12 pt-12 border-t border-border/50 grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="mt-12 pt-12 border-t border-border/50 grid grid-cols-2 md:grid-cols-3 gap-8">
             {[
-              { label: 'Founded', value: '2024' },
+              { label: 'Founded', value: '2025' },
               { label: 'Parameters', value: '8B+' },
-              { label: 'EFLOPS', value: '380' },
+              { label: 'TFLOPS', value: '380' },
             ].map((stat) => (
               <div key={stat.label}>
                 <div className="text-3xl md:text-4xl font-light text-white mb-2">{stat.value}</div>
