@@ -7,20 +7,58 @@ const team: {
     name: string;
     role: string;
     image: string;
-    url?: string;
+    links: {
+        website: string;
+        github: string;
+        linkedin: string;
+    };
 }[] = [
     {
         name: "Bhardwaj Prasad Sutara",
         role: "Chief Executive Officer, Founder",
         image: "/me.png",
+        links: {
+            website: "https://bhardwaj-prasad.vercel.app/",
+            github: "https://github.com/Bhardwaj-16/",
+            linkedin: "https://www.linkedin.com/in/bhardwaj-s-origin",
+        },
     },
     {
         name: "Dishant Singh",
         role: "Full Stack Web Developer",
         image: "/dishant.jpg",
-        url: "https://portfolio-dishant-singh.vercel.app/",
+        links: {
+            website: "https://portfolio-dishant-singh.vercel.app/",
+            github: "https://github.com/DishantSingh-Inventor",
+            linkedin: "https://www.linkedin.com/in/dishant-singh-2b8090397/",
+        },
+    },
+    {
+        name: "Avika Jugran",
+        role: "Content Writer, Co-Founder",
+        image: "/aj.webp",
+        links: {
+            website: "https://avikajugran.dino.icu/",
+            github: "https://github.com/AvikaJugran",
+            linkedin: "https://www.linkedin.com/in/avikajugran/",
+        },
     },
 ];
+
+const linkIcons = {
+    website: (
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-none stroke-current stroke-2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z" />
+        </svg>
+    ),
+    github: (
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
+            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.55 9.55 0 0 1 12 7.85a9.5 9.5 0 0 1 2.5.34c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+        </svg>
+    ),
+    linkedin: <span aria-hidden="true" className="text-sm font-bold leading-none">in</span>,
+};
 
 export function Team() {
     return (
@@ -54,20 +92,23 @@ export function Team() {
                             </div>
 
                             <h3 className="text-xl font-medium mb-1">
-                                {member.url ? (
-                                    <a
-                                        href={member.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="hover:text-accent transition-colors"
-                                    >
-                                        {member.name}
-                                    </a>
-                                ) : (
-                                    member.name
-                                )}
+                                {member.name}
                             </h3>
                             <p className="text-muted text-sm font-mono">{member.role}</p>
+                            <div className="mt-4 flex items-center gap-3">
+                                {(Object.keys(member.links) as Array<keyof typeof member.links>).map((type) => (
+                                    <a
+                                        key={type}
+                                        href={member.links[type]}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`${member.name} ${type}`}
+                                        className="flex size-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent hover:text-accent"
+                                    >
+                                        {linkIcons[type]}
+                                    </a>
+                                ))}
+                            </div>
                         </motion.div>
                     ))}
                 </div>
